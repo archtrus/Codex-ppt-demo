@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "build": "node scripts/build-deck.js",
+    "validate": "powershell -ExecutionPolicy Bypass -File scripts/validate-deck.ps1",
+    "render": "powershell -ExecutionPolicy Bypass -File scripts/render-ppt.ps1",
+    "montage": "powershell -ExecutionPolicy Bypass -File scripts/create-montage.ps1"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
