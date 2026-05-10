@@ -211,18 +211,18 @@ function addSourceTag(slide, text, x, y, w, dark = false) {
     x,
     y,
     w,
-    h: 0.34,
+    h: 0.4,
     rectRadius: 0.08,
     fill: { color: dark ? "2B5148" : "F7F5F1", transparency: dark ? 10 : 0 },
     line: { color: dark ? "4E6A61" : C.softLine, width: 0.5 },
   });
   slide.addText(text, {
     x: x + 0.1,
-    y: y + 0.08,
+    y: y + 0.105,
     w: w - 0.2,
-    h: 0.14,
+    h: 0.16,
     fontFace: "Malgun Gothic",
-    fontSize: 6.3,
+    fontSize: 7.6,
     color: dark ? "EAF1EE" : C.muted,
     margin: 0,
     fit: "shrink",
@@ -282,9 +282,9 @@ function addSourceTag(slide, text, x, y, w, dark = false) {
   addBg(s, C.cream);
   title(s, "제안 요약", "상품, 고객응대, 운영 업무를 먼저 자동화해 대표의 시간을 회수합니다.");
   const problems = [
-    ["상품", "상세페이지·소재 설명·스타일링 문구를 매번 새로 씁니다."],
+    ["상품", "상세·소재·스타일링 문구를 반복 작성합니다."],
     ["고객응대", "배송, 교환, 착용감 문의가 채널별로 쌓입니다."],
-    ["운영", "주문, 반품, 리뷰, 재고 신호를 대표가 직접 정리합니다."],
+    ["운영", "주문·반품·리뷰·재고 신호를 대표가 정리합니다."],
   ];
   const sols = [
     ["초안 자동화", "상품 사진과 기본 정보로 상세·SNS 문구 초안을 만듭니다."],
@@ -297,7 +297,7 @@ function addSourceTag(slide, text, x, y, w, dark = false) {
     const y = 2.1 + i * 1.16;
     card(s, 0.75, y, 4.7, 0.83);
     pill(s, p[0], 1.0, y + 0.22, 0.8, C.green);
-    s.addText(p[1], { x: 2.0, y: y + 0.21, w: 3.1, h: 0.28, fontSize: 9.2, fontFace: "Malgun Gothic", color: C.text, margin: 0, fit: "shrink" });
+    s.addText(p[1], { x: 1.92, y: y + 0.21, w: 3.35, h: 0.28, fontSize: 9.2, fontFace: "Malgun Gothic", color: C.text, margin: 0, fit: "shrink" });
     s.addText("→", { x: 5.78, y: y + 0.2, w: 0.4, h: 0.28, fontSize: 18, fontFace: "Arial", color: C.gold, margin: 0 });
     card(s, 6.55, y, 5.35, 0.83);
     pill(s, sols[i][0], 6.82, y + 0.22, 1.25, C.accent);
@@ -383,41 +383,12 @@ function addSourceTag(slide, text, x, y, w, dark = false) {
     s.addText(st[1], { x: x + 0.22, y: 2.78, w: 1.46, h: 0.38, fontSize: 8.2, color: C.muted, fontFace: "Malgun Gothic", align: "center", margin: 0, fit: "shrink" });
     if (i < steps.length - 1) s.addText("→", { x: x + 2.06, y: 2.55, w: 0.3, h: 0.2, fontSize: 18, color: C.gold, fontFace: "Arial", margin: 0 });
   });
-  const cols = [1.3, 3.25, 3.25, 3.4];
-  const rowY = [4.35, 4.9];
-  const data = [
-    ["병목", "대표가 직접 판단", "반복 문구 재작성", "데이터가 다음 행동으로 안 이어짐"],
-    ["자동화", "분류 기준 만들기", "초안 생성", "주간 개선 리포트"],
-  ];
-  let xx = 1.05;
-  data.forEach((row, r) => {
-    xx = 1.05;
-    row.forEach((cell, c) => {
-      const fill = r === 0 ? "F7F5F1" : C.white;
-      s.addShape(pptx.ShapeType.rect, {
-        x: xx,
-        y: rowY[r],
-        w: cols[c],
-        h: 0.55,
-        fill: { color: fill },
-        line: { color: C.softLine, width: 0.7 },
-      });
-      s.addText(cell, {
-        x: xx + 0.08,
-        y: rowY[r] + 0.18,
-        w: cols[c] - 0.16,
-        h: 0.14,
-        fontFace: "Malgun Gothic",
-        fontSize: 8.1,
-        bold: c === 0,
-        color: c === 0 ? C.green : C.text,
-        margin: 0,
-        align: c === 0 ? "center" : "left",
-        fit: "shrink",
-      });
-      xx += cols[c];
-    });
-  });
+  card(s, 1.05, 4.35, 5.35, 1.08, { fill: "F7F5F1" });
+  card(s, 6.95, 4.35, 5.35, 1.08, { fill: C.white });
+  s.addText("병목", { x: 1.35, y: 4.66, w: 0.8, h: 0.18, fontFace: "Malgun Gothic", fontSize: 10.5, bold: true, color: C.green, margin: 0 });
+  bulletList(s, ["대표가 직접 판단", "반복 문구 재작성", "데이터가 다음 행동으로 끊김"], 2.3, 4.54, 3.7, { size: 8.4, gap: 0.25 });
+  s.addText("자동화", { x: 7.25, y: 4.66, w: 0.95, h: 0.18, fontFace: "Malgun Gothic", fontSize: 10.5, bold: true, color: C.green, margin: 0 });
+  bulletList(s, ["분류 기준 만들기", "초안 생성", "주간 개선 리포트"], 8.42, 4.54, 3.45, { size: 8.4, gap: 0.25 });
   s.addShape(pptx.ShapeType.roundRect, { x: 1.65, y: 6.0, w: 10.0, h: 0.45, rectRadius: 0.09, fill: { color: C.green }, line: { color: C.green } });
   s.addText("우선순위: 문의 응대 초안 → 상품 상세 초안 → 반품 사유 리포트", { x: 2.0, y: 6.14, w: 9.3, h: 0.14, fontSize: 9, bold: true, color: C.white, fontFace: "Malgun Gothic", align: "center", margin: 0, fit: "shrink" });
   addPageNo(s, 5);
@@ -444,8 +415,9 @@ function addSourceTag(slide, text, x, y, w, dark = false) {
     s.addText(it[0], { x: x + 0.2, y: y + 0.14, w: 2.35, h: 0.18, fontSize: 9.5, bold: true, color: C.white, fontFace: "Malgun Gothic", margin: 0, fit: "shrink" });
     s.addText(it[1], { x: x + 0.2, y: y + 0.43, w: 2.35, h: 0.14, fontSize: 6.8, color: "DDE8E3", fontFace: "Malgun Gothic", margin: 0, fit: "shrink" });
   });
-  s.addShape(pptx.ShapeType.roundRect, { x: 0.82, y: 5.55, w: 11.75, h: 0.55, rectRadius: 0.1, fill: { color: C.white }, line: { color: C.white } });
-  s.addText("운영 원칙: AI가 초안을 만들고, 사람은 검토·승인·브랜드 톤 조정에 집중합니다.", { x: 1.15, y: 5.72, w: 11.05, h: 0.16, fontSize: 9.2, bold: true, color: C.green, fontFace: "Malgun Gothic", align: "center", margin: 0, fit: "shrink" });
+  s.addShape(pptx.ShapeType.roundRect, { x: 0.82, y: 5.34, w: 11.75, h: 0.78, rectRadius: 0.1, fill: { color: C.white }, line: { color: C.white } });
+  s.addText("운영 원칙: AI가 초안을 만들고, 사람은 검토·승인·브랜드 톤 조정에 집중합니다.", { x: 1.15, y: 5.47, w: 11.05, h: 0.16, fontSize: 9.1, bold: true, color: C.green, fontFace: "Malgun Gothic", align: "center", margin: 0, fit: "shrink" });
+  s.addText("1차 범위는 초안 생성과 운영 리포트입니다. 쇼핑몰·CS 시스템 연동은 2차 확장으로 분리합니다.", { x: 1.15, y: 5.76, w: 11.05, h: 0.15, fontSize: 7.5, color: C.muted, fontFace: "Malgun Gothic", align: "center", margin: 0, fit: "shrink" });
   addSourceTag(s, "근거: McKinsey, 리테일 생성형 AI는 마케팅·상업화·물류·백오피스 효율화에 적용 가능", 0.75, 6.45, 6.65, true);
   addPageNo(s, 6, true);
 }
@@ -459,7 +431,7 @@ function addSourceTag(slide, text, x, y, w, dark = false) {
     ["1주차", "업무 진단", "상품·CS·반품 업무 흐름과 반복 문구를 수집"],
     ["2주차", "자동화 설계", "우선 업무 1~2개와 검토 기준을 확정"],
     ["3주차", "시스템 구축", "Codex 프롬프트, 템플릿, 파일 구조 제작"],
-    ["4주차", "운영 정착", "사용 가이드, 검수표, 다음 확장 과제 정리"],
+    ["4주차", "운영 정착", "가이드와 다음 확장 과제 정리"],
   ];
   weeks.forEach((wk, i) => {
     const x = 0.78 + i * 3.05;
@@ -507,43 +479,19 @@ function addSourceTag(slide, text, x, y, w, dark = false) {
   const s = pptx.addSlide();
   addBg(s, C.cream);
   title(s, "리스크와 관리 방안", "사람이 검토하는 지점을 남겨 안전하게 운영합니다.");
-  const rows = [
-    ["리스크", "현장에 생길 수 있는 문제", "관리 방안"],
-    ["AI 오류", "상품 소재, 배송 조건, 재고 상태를 잘못 쓸 수 있음", "최종 발행 전 사람 검토 체크리스트 운영"],
-    ["보안", "고객정보와 주문정보가 외부 도구에 섞일 수 있음", "민감정보 제외 기준과 사용 가능 데이터 범위 설정"],
-    ["브랜드 톤", "답변이 쇼핑몰 말투와 다르게 나갈 수 있음", "브랜드 말투 예시와 금지 표현을 프롬프트에 반영"],
-    ["직원 사용성", "도구가 복잡하면 다시 대표에게 일이 몰림", "버튼처럼 따라 쓰는 템플릿과 1페이지 사용 가이드 제공"],
+  const risks = [
+    ["AI 오류", "상품 소재·배송 조건 오기", "사람 검토 체크리스트"],
+    ["보안", "고객·주문 정보 노출 우려", "민감정보 제외 기준"],
+    ["브랜드 톤", "쇼핑몰 말투와 다른 답변", "말투 예시·금지 표현"],
+    ["직원 사용성", "도구가 복잡하면 미사용", "1페이지 사용 가이드"],
   ];
-  const colW = [1.35, 4.55, 5.95];
-  const rowH = [0.5, 0.78, 0.78, 0.78, 0.78];
-  let yy = 1.7;
-  rows.forEach((row, r) => {
-    let xx = 0.75;
-    row.forEach((cell, c) => {
-      s.addShape(pptx.ShapeType.rect, {
-        x: xx,
-        y: yy,
-        w: colW[c],
-        h: rowH[r],
-        fill: { color: r === 0 ? C.green : C.white },
-        line: { color: r === 0 ? C.green : C.softLine, width: 0.7 },
-      });
-      s.addText(cell, {
-        x: xx + 0.08,
-        y: yy + (r === 0 ? 0.17 : 0.24),
-        w: colW[c] - 0.16,
-        h: r === 0 ? 0.14 : 0.2,
-        fontFace: "Malgun Gothic",
-        fontSize: r === 0 ? 7.8 : 7.4,
-        bold: r === 0 || c === 0,
-        color: r === 0 ? C.white : c === 0 ? C.green : C.text,
-        margin: 0,
-        align: c === 0 ? "center" : "left",
-        fit: "shrink",
-      });
-      xx += colW[c];
-    });
-    yy += rowH[r];
+  risks.forEach((r, i) => {
+    const x = 0.9 + (i % 2) * 6.05;
+    const y = 1.85 + Math.floor(i / 2) * 1.58;
+    card(s, x, y, 5.55, 1.16, { fill: C.white });
+    pill(s, r[0], x + 0.28, y + 0.22, 1.38, i === 0 ? C.gold : C.accent);
+    s.addText(r[1], { x: x + 1.9, y: y + 0.23, w: 3.25, h: 0.18, fontFace: "Malgun Gothic", fontSize: 8.7, bold: true, color: C.text, margin: 0, fit: "shrink" });
+    s.addText(`관리: ${r[2]}`, { x: x + 1.9, y: y + 0.63, w: 3.25, h: 0.18, fontFace: "Malgun Gothic", fontSize: 8.2, color: C.muted, margin: 0, fit: "shrink" });
   });
   s.addShape(pptx.ShapeType.roundRect, { x: 1.2, y: 6.0, w: 10.85, h: 0.5, rectRadius: 0.1, fill: { color: "FAF6EE" }, line: { color: C.gold, width: 0.8 } });
   s.addText("원칙: AI는 자동 발행자가 아니라, 사람이 검토할 초안을 빠르게 만드는 보조자입니다.", { x: 1.58, y: 6.15, w: 10.05, h: 0.16, fontSize: 9.1, bold: true, color: C.green, fontFace: "Malgun Gothic", align: "center", margin: 0, fit: "shrink" });
